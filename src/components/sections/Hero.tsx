@@ -1,10 +1,14 @@
-import { motion, useReducedMotion } from 'motion/react';
-import { Button } from '../ui/Button';
-import { Reveal } from '../ui/Reveal';
+import { lazy, Suspense } from "react";
+import { Button } from "../ui/Button";
+import { Reveal } from "../ui/Reveal";
+
+const OrbitalSystem = lazy(() =>
+  import("./OrbitalSystem").then((module) => ({
+    default: module.OrbitalSystem,
+  })),
+);
 
 export function Hero() {
-  const reduceMotion = useReducedMotion();
-
   return (
     <section id="home" className="hero">
       <div className="container hero__grid">
@@ -21,8 +25,8 @@ export function Hero() {
           </p>
           <p className="hero__support">
             From developing software applications to exploring
-            microcontroller-based systems and engineering models, I am driven
-            by curiosity, learning, and practical problem-solving.
+            microcontroller-based systems and engineering models, I am driven by
+            curiosity, learning, and practical problem-solving.
           </p>
           <div className="hero__actions">
             <Button to="/projects" variant="primary">
@@ -39,23 +43,16 @@ export function Hero() {
         </Reveal>
 
         <Reveal delay={0.1}>
-          <div className="hero__visual" aria-hidden="true">
-            <motion.div
-              className="hero__orbit"
-              animate={reduceMotion ? undefined : { rotate: 360 }}
-              transition={
-                reduceMotion
-                  ? undefined
-                  : { duration: 48, ease: 'linear', repeat: Infinity }
-              }
-            />
-            <div className="hero__orbit hero__orbit--inner" />
-            <div className="hero__node hero__node--a">Software</div>
-            <div className="hero__node hero__node--b">Systems</div>
-            <div className="hero__node hero__node--c">Design</div>
-            <div className="hero__node hero__node--d">Research</div>
-            <div className="hero__center">CE</div>
-          </div>
+          <Suspense
+            fallback={
+              <div
+                className="orbital-system orbital-system--loading"
+                aria-label="Loading interactive orbital map"
+              />
+            }
+          >
+            <OrbitalSystem />
+          </Suspense>
         </Reveal>
       </div>
     </section>

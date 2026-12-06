@@ -1,4 +1,4 @@
-import { Box, Code2, Cpu, FileText } from 'lucide-react';
+import { Bot, Box, Code2, Cpu, FileText, FlaskConical, Layers3 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { expertiseAreas } from '../../data/expertise';
 import { Reveal } from '../ui/Reveal';
@@ -9,6 +9,9 @@ const icons = {
   cpu: Cpu,
   cube: Box,
   fileText: FileText,
+  bot: Bot,
+  layers: Layers3,
+  flask: FlaskConical,
 } as const;
 
 export function Expertise() {
@@ -17,7 +20,7 @@ export function Expertise() {
       id="expertise"
       eyebrow="Expertise"
       title="What I do."
-      description="Four connected areas that bring together software, electronics, engineering design, and technical communication."
+      description="Connected areas spanning software, physical systems, design, research, documentation, and graphics."
     >
       <div className="grid-2">
         {expertiseAreas.map((area, index) => {

@@ -40,6 +40,14 @@ export function Education() {
                 </span>
               ))}
             </div>
+            <div className="timeline-item surface-card">
+              <strong>Coursework areas</strong>
+              <ul className="item-list">
+                {education.coursework.map((course) => (
+                  <li key={course}>{course}</li>
+                ))}
+              </ul>
+            </div>
             <div className="timeline">
               <div className="timeline-item surface-card">
                 <strong>Programme focus</strong>

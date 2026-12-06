@@ -73,6 +73,62 @@ export function ProjectDetailPage() {
               </article>
             </Reveal>
           ) : null}
+          {project.objectives?.length ? (
+            <Reveal>
+              <article className="detail-block surface-card">
+                <h2>Objectives</h2>
+                <ul className="item-list">
+                  {project.objectives.map((objective) => (
+                    <li key={objective}>{objective}</li>
+                  ))}
+                </ul>
+              </article>
+            </Reveal>
+          ) : null}
+          {project.approach?.length ? (
+            <Reveal>
+              <article className="detail-block surface-card">
+                <h2>Technical approach</h2>
+                <ul className="item-list">
+                  {project.approach.map((step) => (
+                    <li key={step}>{step}</li>
+                  ))}
+                </ul>
+              </article>
+            </Reveal>
+          ) : null}
+          {project.contribution ? (
+            <Reveal>
+              <article className="detail-block surface-card">
+                <h2>My contribution</h2>
+                <p>{project.contribution}</p>
+              </article>
+            </Reveal>
+          ) : null}
+          {project.constraints?.length ? (
+            <Reveal>
+              <article className="detail-block surface-card">
+                <h2>Scope and evidence notes</h2>
+                <ul className="item-list">
+                  {project.constraints.map((constraint) => (
+                    <li key={constraint}>{constraint}</li>
+                  ))}
+                </ul>
+              </article>
+            </Reveal>
+          ) : null}
+          {project.nextSteps?.length ? (
+            <Reveal>
+              <article className="detail-block surface-card">
+                <h2>Next steps</h2>
+                <ul className="item-list">
+                  {project.nextSteps.map((step) => (
+                    <li key={step}>{step}</li>
+                  ))}
+                </ul>
+              </article>
+            </Reveal>
+          ) : null}
           <Reveal delay={0.04}>
             <article className="detail-block surface-card">
               <h2>Current development status</h2>

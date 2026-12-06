@@ -12,8 +12,9 @@ export function Footer() {
         <div>
           <h3>{siteMeta.name}</h3>
           <p>
-            Computer Engineering student and technology enthusiast focused on
-            useful software, engineering systems, and practical problem-solving.
+            Computer Engineering student working across software, embedded
+            systems, robotics exploration, engineering design, research, and
+            technical communication.
           </p>
         </div>
 

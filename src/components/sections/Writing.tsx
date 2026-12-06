@@ -19,6 +19,17 @@ export function Writing() {
               information, and creating structured documentation.
             </p>
             <p>
+              My past work includes a mixed-mode solar dryer conference paper
+              and presentation, engineering course resources, association
+              governance documents, academic formatting, and support for peers'
+              reports and presentations.
+            </p>
+            <p>
+              I use tools such as LaTeX, Python document libraries, Pandoc, XML
+              editing, Word, PowerPoint, and PDF workflows. Examples containing
+              private or institutional information are not displayed here.
+            </p>
+            <p>
               That interest also shows up in tutoring and knowledge sharing —
               helping students and peers build confidence with programming and
               engineering ideas.

@@ -3,7 +3,7 @@ export interface ExpertiseArea {
   title: string;
   description: string;
   items: string[];
-  icon: 'code' | 'cpu' | 'cube' | 'fileText';
+  icon: 'code' | 'cpu' | 'cube' | 'fileText' | 'bot' | 'layers' | 'flask';
   primaryTool?: string;
   relatedProjects?: { slug: string; title: string }[];
 }
@@ -11,29 +11,32 @@ export interface ExpertiseArea {
 export const expertiseAreas: ExpertiseArea[] = [
   {
     id: 'software',
-    title: 'Software Development',
+    title: 'Software Engineering and Application Design',
     description:
-      'Developing software applications and modern web experiences with an interest in clean interfaces, practical functionality, and responsive digital solutions.',
+      'Building and planning software experiences, from responsive web interfaces to application architecture and data-backed services.',
     items: [
-      'Web application development',
-      'Frontend engineering',
-      'Responsive interface development',
-      'Software implementation',
-      'Application interface development',
+      'Frontend and web application development',
+      'React and TypeScript interfaces',
+      'Software architecture and design documentation',
+      'API and relational data modelling',
     ],
     icon: 'code',
+    relatedProjects: [
+      { slug: 'bth-world-platform', title: 'BTH WORLD — Bayaan Tech Hub' },
+      { slug: 'personal-portfolio-website', title: 'Portfolio Website Design and Development' },
+      { slug: 'islamic-companion', title: 'Islamic Companion' },
+    ],
   },
   {
     id: 'embedded-systems',
-    title: 'Embedded Systems and Microcontroller Programming',
+    title: 'Embedded Systems and IoT',
     description:
-      'Exploring the intersection of software and electronics by developing and studying systems that interact with physical devices.',
+      'Exploring the intersection of software and electronics through automation concepts, monitoring systems, and connected-device architecture.',
     items: [
-      'Microcontroller programming',
-      'Embedded system development',
-      'Sensor-based monitoring',
-      'Device control and automation',
-      'IoT and connected-device exploration',
+      'Microcontroller programming exploration',
+      'Water-level monitoring and pump automation concepts',
+      'Sensor-based safety and consumption monitoring',
+      'Device communication and firmware-security research',
     ],
     icon: 'cpu',
     relatedProjects: [
@@ -42,33 +45,88 @@ export const expertiseAreas: ExpertiseArea[] = [
     ],
   },
   {
+    id: 'robotics',
+    title: 'Robotics and Automation',
+    description:
+      'Developing familiarity with Python-based robot SDKs, device communication, and the systems needed to connect software with physical robots.',
+    items: [
+      'Unitree Go2 EDU SDK exploration',
+      'Python robotics development',
+      'Linux and WSL2 environment investigation',
+      'Networking and ROS 2 communication research',
+    ],
+    icon: 'bot',
+    relatedProjects: [
+      { slug: 'robotics-programming-sdk-exploration', title: 'Robotics Programming and SDK Exploration' },
+    ],
+  },
+  {
     id: 'engineering-design',
     title: 'Engineering Design and CAD',
     description:
-      'Applying computer-aided design techniques to develop, assemble, and document engineering models.',
+      'Using CAD and design exercises to explore mechanical modelling, assemblies, technical representation, and electrical layouts.',
     items: [
-      '3D part modelling',
-      'Mechanical assemblies',
-      'Engineering drawings',
-      'Dimensioning and annotations',
-      'Design visualisation',
+      '3D part modelling and mechanical assemblies',
+      'Ship, vehicle-frame, and bunk modelling exercises',
+      'Exploded views and engineering drawings',
+      'Electrical and solar system design exercises',
     ],
     icon: 'cube',
     primaryTool: 'SolidWorks',
+    relatedProjects: [
+      { slug: 'solidworks-modelling-practice', title: 'SolidWorks Modelling and Engineering Practice' },
+      { slug: 'electrical-and-solar-design-exercises', title: 'Electrical and Solar System Design Exercises' },
+    ],
   },
   {
-    id: 'research',
-    title: 'Technical Research and Communication',
+    id: 'materials-ai',
+    title: 'Engineering Materials and AI-Assisted Selection',
     description:
-      'Investigating technical subjects and transforming complex information into clear, structured, and useful documentation.',
+      'Combining material-property data, engineering constraints, and software ideas to explore better-supported material-selection workflows.',
     items: [
-      'Technical research',
-      'Engineering documentation',
-      'Report preparation',
-      'Typesetting and formatting',
-      'Technical presentations',
-      'Technical knowledge communication',
+      'Material-property dataset development',
+      'Constraint-based filtering and comparison',
+      'Multi-criteria recommendation concepts',
+      'Engineering data presentation',
+    ],
+    icon: 'layers',
+    relatedProjects: [
+      { slug: 'engineering-material-selection-platform', title: 'AI-Powered Engineering Material Selection Platform' },
+    ],
+  },
+  {
+    id: 'research-and-communication',
+    title: 'Research, Documentation, and Technical Communication',
+    description:
+      'Investigating technical questions and turning engineering information into structured reports, learning material, governance documents, and presentations.',
+    items: [
+      'Academic research and conference materials',
+      'Technical and institutional documentation',
+      'Engineering course resources and tutoring',
+      'Optimization and AI/ML coursework',
     ],
     icon: 'fileText',
+    relatedProjects: [
+      { slug: 'mixed-mode-solar-dryer-research', title: 'Mixed-Mode Solar Dryer Research' },
+      { slug: 'metaheuristic-algorithms-coursework', title: 'Metaheuristic Algorithms Coursework' },
+      { slug: 'academic-document-engineering', title: 'Academic Document Engineering and Formatting' },
+    ],
+  },
+  {
+    id: 'creative-coding',
+    title: 'Creative Coding and 3D Graphics',
+    description:
+      'Exploring real-time graphics and visual systems as part of web and creative coding projects.',
+    items: [
+      'Three.js scene development',
+      'WebGL rendering',
+      'GLSL shader experimentation',
+      'Interactive 3D interface design',
+    ],
+    icon: 'flask',
+    relatedProjects: [
+      { slug: 'webgl-solar-position-wallpaper', title: 'Photorealistic WebGL Live Wallpaper' },
+      { slug: 'personal-portfolio-website', title: 'Portfolio Website Design and Development' },
+    ],
   },
 ];

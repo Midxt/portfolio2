@@ -10,7 +10,7 @@ export function About({ withPhotos = false }: { withPhotos?: boolean }) {
       id="about"
       eyebrow="About"
       title="A little about me."
-      description="A Computer Engineering student focused on useful technology, clear thinking, and practical implementation."
+      description="A Computer Engineering student working across software, physical systems, engineering design, and technical communication."
       headingLevel={withPhotos ? 1 : 2}
     >
       <div className={withPhotos ? 'about-editorial' : 'split'}>
@@ -23,18 +23,26 @@ export function About({ withPhotos = false }: { withPhotos?: boolean }) {
                 understanding how systems work.
               </p>
               <p>
-                My interests span software development, embedded systems,
-                microcontroller programming, and engineering design.
+                My work and learning span software engineering, embedded
+                systems and IoT, robotics exploration, engineering materials,
+                mechanical design, and technical research.
               </p>
               <p>
-                I enjoy learning new technologies, exploring technical problems,
-                developing practical solutions, and documenting what I learn
-                along the way.
+                I contribute to software and engineering projects, investigate
+                technical problems, prepare structured documents, and create
+                learning resources. I aim to make complex systems easier to
+                understand while being clear about what is still in progress.
               </p>
               <p>
-                I also have experience in teaching and technical knowledge
-                sharing, which has strengthened my ability to communicate
-                complex ideas in an understandable way.
+                My engineering approach connects software with the physical
+                world: understand the problem, organise the evidence, build or
+                investigate a practical response, and explain the result
+                clearly.
+              </p>
+              <p>
+                I am continuing to deepen my software, systems, and research
+                practice through project work, academic collaboration,
+                technical troubleshooting, and teaching.
               </p>
             </div>
           </Reveal>
