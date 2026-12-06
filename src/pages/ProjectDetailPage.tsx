@@ -5,16 +5,27 @@ import { Button } from '../components/ui/Button';
 import { ProjectVisual } from '../components/ui/ProjectVisual';
 import { Reveal } from '../components/ui/Reveal';
 
+function DetailList({ title, items }: { title: string; items: string[] }) {
+  return (
+    <Reveal>
+      <article className="detail-block surface-card">
+        <h2>{title}</h2>
+        <ul className="item-list">
+          {items.map((item) => <li key={item}>{item}</li>)}
+        </ul>
+      </article>
+    </Reveal>
+  );
+}
+
 export function ProjectDetailPage() {
   const { slug } = useParams();
   const project = slug ? getProjectBySlug(slug) : undefined;
 
-  if (!project) {
-    return <Navigate to="/projects" replace />;
-  }
+  if (!project) return <Navigate to="/projects" replace />;
 
   return (
-    <div className="project-detail">
+    <div className={`project-detail project-detail--${project.visual}`}>
       <div className="container">
         <Reveal>
           <Link to="/projects" className="btn btn--ghost project-detail__back">
@@ -24,17 +35,15 @@ export function ProjectDetailPage() {
 
           <header className="project-detail__hero surface-card">
             <div className="project-detail__intro">
-              <p className="eyebrow">Project case study</p>
+              <p className="eyebrow">{projectCategoryLabels[project.category]}</p>
               <h1 className="project-detail__title">{project.title}</h1>
-              <div className="project-card__meta">
-                <span className="chip chip--accent">{projectCategoryLabels[project.category]}</span>
-                <span className="chip">{project.status}</span>
-              </div>
+              <span className="chip chip--accent">{project.status}</span>
+              <p className="project-detail__summary">{project.description}</p>
             </div>
-            <div className="project-detail__visuals">
-              {project.images.length > 0 ? (
+            <div className={`project-detail__visuals${project.images.length > 1 ? ' project-detail__visuals--multi' : ''}`}>
+              {project.images.length ? (
                 project.images.map((image) => (
-                  <figure className="project-detail__figure" key={image.src}>
+                  <figure className="project-detail__figure surface-card" key={image.src}>
                     <img src={image.src} alt={image.alt} loading="lazy" />
                     <figcaption>{image.caption}</figcaption>
                   </figure>
@@ -47,94 +56,76 @@ export function ProjectDetailPage() {
         </Reveal>
 
         <div className="grid-2 project-detail__sections">
-          <Reveal>
-            <article className="detail-block surface-card">
-              <h2>Project overview</h2>
-              <p>{project.description}</p>
-            </article>
-          </Reveal>
-          <Reveal delay={0.04}>
-            <article className="detail-block surface-card">
-              <h2>Areas explored</h2>
-              <ul className="item-list">
-                {project.focusAreas.map((area) => <li key={area}>{area}</li>)}
-              </ul>
-            </article>
-          </Reveal>
-          {project.technologies.length > 0 ? (
-            <Reveal>
-              <article className="detail-block surface-card">
-                <h2>Technologies and tools</h2>
-                <ul className="tag-list" aria-label="Technologies and tools">
-                  {project.technologies.map((technology) => (
-                    <li key={technology} className="chip">{technology}</li>
-                  ))}
-                </ul>
-              </article>
-            </Reveal>
-          ) : null}
-          {project.objectives?.length ? (
-            <Reveal>
-              <article className="detail-block surface-card">
-                <h2>Objectives</h2>
-                <ul className="item-list">
-                  {project.objectives.map((objective) => (
-                    <li key={objective}>{objective}</li>
-                  ))}
-                </ul>
-              </article>
-            </Reveal>
-          ) : null}
-          {project.approach?.length ? (
-            <Reveal>
-              <article className="detail-block surface-card">
-                <h2>Technical approach</h2>
-                <ul className="item-list">
-                  {project.approach.map((step) => (
-                    <li key={step}>{step}</li>
-                  ))}
-                </ul>
-              </article>
-            </Reveal>
-          ) : null}
+          {project.objectives?.length ? <DetailList title="Objectives" items={project.objectives} /> : null}
+          <DetailList title="Technical focus" items={project.focusAreas} />
+          {project.approach?.length ? <DetailList title="Approach" items={project.approach} /> : null}
           {project.contribution ? (
             <Reveal>
-              <article className="detail-block surface-card">
-                <h2>My contribution</h2>
+              <article className="detail-block detail-block--contribution surface-card">
+                <p className="eyebrow">Personal contribution</p>
                 <p>{project.contribution}</p>
               </article>
             </Reveal>
           ) : null}
-          {project.constraints?.length ? (
+          {project.architecture?.length ? (
+            <Reveal>
+              <article className="detail-block surface-card project-architecture">
+                <p className="eyebrow">{project.visual === 'lpg' ? 'Proposed functional modules' : 'Conceptual architecture'}</p>
+                <h2>{project.visual === 'lpg' ? 'Functional modules' : 'System layers'}</h2>
+                <ol className="project-architecture__flow">
+                  {project.architecture.map((layer, index) => (
+                    <li key={layer}>
+                      <span>{String(index + 1).padStart(2, '0')}</span>
+                      <strong>{layer}</strong>
+                    </li>
+                  ))}
+                </ol>
+              </article>
+            </Reveal>
+          ) : null}
+          {project.modules?.length ? <DetailList title="Proposed modules" items={project.modules} /> : null}
+          {project.features?.length ? (
             <Reveal>
               <article className="detail-block surface-card">
-                <h2>Scope and evidence notes</h2>
-                <ul className="item-list">
-                  {project.constraints.map((constraint) => (
-                    <li key={constraint}>{constraint}</li>
+                <h2>Capabilities and development stage</h2>
+                <ul className="project-features">
+                  {project.features.map((feature) => (
+                    <li key={feature.name}>
+                      <span>{feature.name}</span>
+                      <span className="chip">{feature.stage}</span>
+                    </li>
                   ))}
                 </ul>
               </article>
             </Reveal>
           ) : null}
-          {project.nextSteps?.length ? (
+          {project.measurements?.length ? (
             <Reveal>
               <article className="detail-block surface-card">
-                <h2>Next steps</h2>
-                <ul className="item-list">
-                  {project.nextSteps.map((step) => (
-                    <li key={step}>{step}</li>
+                <h2>Reported experimental conditions</h2>
+                <dl className="project-measurements">
+                  {project.measurements.map((measurement) => (
+                    <div key={measurement.label}>
+                      <dt>{measurement.label}</dt>
+                      <dd>{measurement.value.toFixed(2)}{measurement.unit}</dd>
+                    </div>
                   ))}
+                </dl>
+                <p className="form-note">Reported averages from the study.</p>
+              </article>
+            </Reveal>
+          ) : null}
+          {project.outcomes?.length ? <DetailList title="Reported findings" items={project.outcomes} /> : null}
+          {project.technologies.length ? (
+            <Reveal>
+              <article className="detail-block surface-card">
+                <h2>Tools and technologies</h2>
+                <ul className="tag-list" aria-label="Tools and technologies">
+                  {project.technologies.map((technology) => <li key={technology} className="chip">{technology}</li>)}
                 </ul>
               </article>
             </Reveal>
           ) : null}
-          <Reveal delay={0.04}>
-            <article className="detail-block surface-card">
-              <h2>Current development status</h2>
-              <p>{project.status}</p>
-            </article>
-          </Reveal>
         </div>
 
         <div className="project-detail__actions">
@@ -142,7 +133,7 @@ export function ProjectDetailPage() {
           <Button to="/contact" variant="primary">Discuss a related idea</Button>
           {project.externalUrl ? (
             <Button href={project.externalUrl} target="_blank" rel="noreferrer" variant="ghost">
-              Open GitHub repository
+              Open project repository
             </Button>
           ) : null}
         </div>

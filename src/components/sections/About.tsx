@@ -9,8 +9,8 @@ export function About({ withPhotos = false }: { withPhotos?: boolean }) {
     <Section
       id="about"
       eyebrow="About"
-      title="A little about me."
-      description="A Computer Engineering student working across software, physical systems, engineering design, and technical communication."
+      title="Engineering ideas into intelligent systems."
+      description="A multidisciplinary Computer Engineering student working across software, hardware, research, design, and technical education."
       headingLevel={withPhotos ? 1 : 2}
     >
       <div className={withPhotos ? 'about-editorial' : 'split'}>
@@ -18,31 +18,31 @@ export function About({ withPhotos = false }: { withPhotos?: boolean }) {
           <Reveal>
             <div className="prose">
               <p>
-                I&apos;m a Computer Engineering student at Summit University,
-                Offa, with a strong interest in building technology and
-                understanding how systems work.
+                I&apos;m a 300 Level Computer Engineering student at Summit
+                University Offa, in the Kola Balogun College of AI and Digital
+                Engineering. I expect to graduate in 2029.
               </p>
               <p>
-                My work and learning span software engineering, embedded
-                systems and IoT, robotics exploration, engineering materials,
-                mechanical design, and technical research.
+                My practical work and learning span software engineering,
+                embedded systems and IoT, robotics, engineering design, material
+                selection, and research.
               </p>
               <p>
-                I contribute to software and engineering projects, investigate
-                technical problems, prepare structured documents, and create
-                learning resources. I aim to make complex systems easier to
-                understand while being clear about what is still in progress.
+                I build and contribute to software and engineering projects,
+                investigate technical problems, contribute to research, and
+                develop educational content. I aim to explain engineering
+                clearly and distinguish implemented work from ongoing
+                exploration.
               </p>
               <p>
-                My engineering approach connects software with the physical
-                world: understand the problem, organise the evidence, build or
-                investigate a practical response, and explain the result
-                clearly.
+                My approach connects software with the physical world: I start
+                with the problem, understand the constraints, develop or
+                investigate a practical response, and communicate the result.
               </p>
               <p>
-                I am continuing to deepen my software, systems, and research
-                practice through project work, academic collaboration,
-                technical troubleshooting, and teaching.
+                I also bring seven years of tutoring experience, using
+                structured lessons, presentations, online meetings, and
+                practical demonstrations to help learners build confidence.
               </p>
             </div>
           </Reveal>

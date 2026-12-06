@@ -16,7 +16,7 @@ const CORE_R = 0.78;
 const NODE_RATIO = 8;
 const NODE_R = CORE_R / NODE_RATIO;
 const MAX_ORBIT = Math.max(...orbitalAreas.map((area) => area.radius));
-const FIT_MARGIN = 1.3;
+const FIT_MARGIN = 1.1;
 
 function emphasisFor(area: OrbitalArea, view: OrbitalView) {
   if (view === "projects") return area.projects.length > 0 ? 1 : 0.2;
@@ -79,8 +79,8 @@ function drawCoreLabel(ctx: CanvasRenderingContext2D, w: number, h: number) {
   ctx.fillStyle = "#f2f7ff";
   ctx.shadowColor = "#6aa6ff";
   ctx.shadowBlur = 24;
-  ctx.font = '800 170px Manrope, "Segoe UI", Arial, sans-serif';
-  ctx.fillText("CE", 256, 330);
+  ctx.font = '800 142px Manrope, "Segoe UI", Arial, sans-serif';
+  ctx.fillText("MLI", 256, 330);
   ctx.shadowBlur = 0;
   ctx.fillStyle = "#9fc4ff";
   ctx.font = '700 27px "Source Sans 3", "Segoe UI", Arial, sans-serif';
@@ -733,7 +733,7 @@ export function OrbitalSystem() {
       renderer.dispose();
       renderer.domElement.remove();
     };
-  }, []);
+  }, [expanded]);
 
   const resetView = () => {
     setActiveView("overview");
@@ -843,6 +843,9 @@ export function OrbitalSystem() {
               </ul>
             </>
           ) : null}
+          <Link className="orbital-panel__cta" to={selectedArea.sectionHref}>
+            {selectedArea.sectionLabel}
+          </Link>
         </section>
       ) : null}
 
@@ -899,7 +902,7 @@ export function OrbitalSystem() {
             <div
               ref={frameRef}
               className="orbital-system orbital-system--expanded"
-              aria-label="Interactive Computer Engineering orbital map"
+              aria-label="Interactive orbital map of Muhammed Lawal Idris and his technical disciplines"
               role="dialog"
               aria-modal="true"
             >
@@ -912,7 +915,7 @@ export function OrbitalSystem() {
         <div
           ref={frameRef}
           className="orbital-system"
-          aria-label="Interactive Computer Engineering orbital map"
+          aria-label="Interactive orbital map of Muhammed Lawal Idris and his technical disciplines"
         >
           {renderFrameContents()}
         </div>

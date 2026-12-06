@@ -14,19 +14,21 @@ export function Hero() {
       <div className="container hero__grid">
         <Reveal>
           <p className="eyebrow">
-            Computer Engineering | Software | Embedded Systems
+            Computer Engineering · 300 Level · Summit University Offa
           </p>
-          <h1 className="hero__title">Building technology with purpose.</h1>
+          <h1 className="hero__title">
+            Engineering ideas into intelligent systems.
+          </h1>
           <p className="hero__lead">
             I&apos;m Muhammed Lawal Idris, a Computer Engineering student
-            interested in software development, embedded systems, and
-            engineering design. I enjoy exploring how technology works and
-            turning ideas into practical solutions.
+            working across software, hardware, research, and engineering
+            design. I explore problems from different angles and turn what I
+            learn into clear, practical work.
           </p>
           <p className="hero__support">
-            From developing software applications to exploring
-            microcontroller-based systems and engineering models, I am driven by
-            curiosity, learning, and practical problem-solving.
+            My experience includes software development, embedded systems,
+            robotics exploration, engineering design, published research, and
+            seven years of tutoring and educational content development.
           </p>
           <div className="hero__actions">
             <Button to="/projects" variant="primary">
@@ -38,7 +40,7 @@ export function Hero() {
           </div>
           <div className="hero__status">
             <span className="hero__status-dot" aria-hidden="true" />
-            Currently exploring robotics programming and engineering systems
+            B.Eng. Computer Engineering · Expected graduation 2029
           </div>
         </Reveal>
 

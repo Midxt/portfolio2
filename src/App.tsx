@@ -5,6 +5,7 @@ import { AboutPage } from './pages/AboutPage.tsx';
 import { ExpertisePage } from './pages/ExpertisePage.tsx';
 import { ProjectsPage } from './pages/ProjectsPage.tsx';
 import { ExperiencePage } from './pages/ExperiencePage.tsx';
+import { EngagementsPage } from './pages/EngagementsPage.tsx';
 import { LearningPage } from './pages/LearningPage.tsx';
 import { ContactPage } from './pages/ContactPage.tsx';
 import { NotFoundPage } from './pages/NotFoundPage.tsx';
@@ -22,6 +23,7 @@ export default function App() {
           <Route path="projects" element={<ProjectsPage />} />
           <Route path="projects/:slug" element={<ProjectDetailPage />} />
           <Route path="experience" element={<ExperiencePage />} />
+          <Route path="engagements" element={<EngagementsPage />} />
           <Route path="tutoring" element={<TutoringPage />} />
           <Route path="learning" element={<LearningPage />} />
           <Route path="contact" element={<ContactPage />} />

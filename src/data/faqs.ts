@@ -9,7 +9,7 @@ export const faqs: FaqItem[] = [
     id: 'study',
     question: 'What do you study?',
     answer:
-      "I'm studying Computer Engineering at Summit University, Offa.",
+      "I'm a 300 Level Computer Engineering student at Summit University Offa, Kola Balogun College of AI and Digital Engineering. I expect to graduate in 2029.",
   },
   {
     id: 'interests',
@@ -27,7 +27,7 @@ export const faqs: FaqItem[] = [
     id: 'tutoring',
     question: 'Do you offer tutoring?',
     answer:
-      'I have experience tutoring subjects including mathematics, physics, chemistry, biology, English, and programming fundamentals.',
+      'I have seven years of tutoring experience across academic subjects, programming, web development, SolidWorks, and technical drawing.',
   },
   {
     id: 'technologies',

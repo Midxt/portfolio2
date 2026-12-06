@@ -3,68 +3,69 @@ export interface ExperienceItem {
   title: string;
   summary: string;
   highlights: string[];
+  period?: string;
+  organization?: string;
 }
 
 export const experienceItems: ExperienceItem[] = [
   {
     id: 'tutoring',
-    title: 'Teaching and Knowledge Sharing',
+    title: 'Technical Tutor and Educational Content Developer',
     summary:
-      'Alongside my technical development, I have several years of tutoring and teaching experience, helping learners understand academic and technical subjects.',
+      'Seven years of tutoring experience, supporting learners through clear explanations, structured study materials, presentations, online meetings, and messaging platforms.',
     highlights: [
-      'Mathematics',
-      'Physics',
-      'Chemistry',
-      'Biology',
-      'English',
-      'Programming fundamentals',
+      'Mathematics, Physics, Chemistry, Biology, English, and Civic Education',
+      'Python, Computer Science, and Computer Programming',
       'HTML, CSS, and JavaScript',
-      'SolidWorks and technical drawing',
-      'Introduction to Engineering Materials study resources',
-      'Engineering Mathematics II walkthroughs',
-      'Strength of Materials learning support',
-      'LaTeX typesetting and technical diagrams',
-      'Explaining difficult concepts',
-      'Structured learning',
-      'Communication and mentoring',
-      'Knowledge sharing',
+      'SolidWorks and Technical Drawing',
+      'Educational and study materials for computer-related courses',
+      'Lesson preparation, practical demonstrations, and knowledge transfer',
     ],
   },
   {
-    id: 'development',
-    title: 'Continuous Technical Development',
+    id: 'siwes',
+    title: 'SIWES Engineering Placement',
+    organization: 'Summit University Works Department',
+    period: 'Nine weeks, starting 6 July 2026',
     summary:
-      'Ongoing practical development across software, engineering design, robotics, research, and modern development tools — approached as continuous learning rather than fixed job titles.',
+      'Practical engineering experience through a nine-week SIWES placement at Summit University Offa under Kola Balogun College of AI and Digital Engineering.',
+    highlights: [],
+  },
+  {
+    id: 'electrical-solar',
+    title: 'Electrical and Solar Engineering Experience',
+    summary:
+      'Practical exposure to electrical installation, maintenance, electrical safety, and solar and inverter design exercises.',
     highlights: [
-      'Software development practice',
-      'Engineering design exploration',
-      'Robotics programming',
-      'Research and documentation',
-      'Learning modern development tools',
+      'Circuit breakers, switches, distribution boxes, multimeters, and drills',
+      'Three-bedroom electrical plan',
+      'Solar panel and inverter design exercises',
+      'Electrical safety and fire-drill activities',
     ],
   },
   {
-    id: 'suesa-governance',
-    title: 'SUESA Leadership and Governance Documentation',
+    id: 'systems-development',
+    title: 'Technical Troubleshooting and Systems Work',
     summary:
-      'Contributed to Summit University Engineering Students Association governance documentation and student-facing planning, including ongoing work on the association constitution.',
+      'Practical investigation across software environments, networking, devices, and backend development tools.',
     highlights: [
-      'Contributed to Constitution Version 2.0 and related governance materials',
-      'Constitution Version 3.0 is in progress',
-      'Documentation areas include financial controls, discipline, and leadership transitions',
-      'Association communications and engineering student activities',
+      'Windows, Linux, WSL2, and Ubuntu setup and troubleshooting',
+      'Python environment configuration',
+      'Git and GitHub repository operations',
+      'Network diagnostics and SSH investigation',
+      'PostgreSQL, Prisma, and Docker Compose development exposure',
+      'Printer scanning configuration and hardware setup investigations',
     ],
   },
   {
     id: 'research-collaboration',
-    title: 'Academic Research and Technical Communication',
+    title: 'Research and Technical Communication',
     summary:
-      'Collaborated on technical research and communicated engineering topics through conference materials, reports, and presentations.',
+      'Contributed to engineering research and communicated technical work through academic materials, reports, and presentations.',
     highlights: [
-      'Co-authored mixed-mode solar dryer research using potato as the test specimen',
-      'Prepared a paper and presentation for the 4th KU8+ International Conference',
-      'Worked with collaborators connected to Summit University’s Department of Mathematical Sciences',
-      'Specific experimental metrics have not been supplied for publication',
+      'Second author and research contributor on a published mixed-mode solar dryer study',
+      'Experimental comparison using potato and open-sun drying',
+      'Research communication through technical reporting and presentation materials',
     ],
   },
   {
@@ -76,7 +77,7 @@ export const experienceItems: ExperienceItem[] = [
       'Conference-template manuscript formatting',
       'Student handbook and workshop practice report formatting',
       'Peer support with SIWES report structure and defense slides',
-      'Privacy-conscious editing and technical document production',
+      'Technical document production with LaTeX, Pandoc, and document libraries',
     ],
   },
 ];

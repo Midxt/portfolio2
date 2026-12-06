@@ -12,8 +12,8 @@ export function TutoringPage() {
       <Section
         id="tutoring"
         eyebrow="Tutoring & mentorship"
-        title="Learning through explanation and practice."
-        description="Helping students connect academic ideas with practical understanding."
+        title="Seven years of tutoring and technical education."
+        description="Helping learners connect academic ideas with practical understanding through teaching and educational content development."
         headingLevel={1}
       >
         <div className="split">
@@ -21,9 +21,10 @@ export function TutoringPage() {
             <h2 className="editorial-title">Teaching and knowledge sharing.</h2>
             <p>{teaching?.summary}</p>
             <p>
-              My approach centres on patient explanation, student engagement,
-              and practical exploration. Robotics demonstrations offer a way to
-              connect technical concepts with systems students can see in action.
+              My approach centres on lesson preparation, clear explanations,
+              student engagement, and practical exploration. I have taught
+              through presentations, online meetings, messaging platforms, and
+              hands-on demonstrations.
             </p>
           </div>
           <article className="about-visual surface-card">

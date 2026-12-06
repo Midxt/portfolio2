@@ -11,36 +11,35 @@ export interface ExpertiseArea {
 export const expertiseAreas: ExpertiseArea[] = [
   {
     id: 'software',
-    title: 'Software Engineering and Application Design',
+    title: 'Software Engineering',
     description:
-      'Building and planning software experiences, from responsive web interfaces to application architecture and data-backed services.',
+      'Building responsive interfaces and exploring application architecture, data, and software design.',
     items: [
       'Frontend and web application development',
       'React and TypeScript interfaces',
       'Software architecture and design documentation',
-      'API and relational data modelling',
+      'Database and API architecture exposure',
     ],
     icon: 'code',
     relatedProjects: [
-      { slug: 'bth-world-platform', title: 'BTH WORLD — Bayaan Tech Hub' },
-      { slug: 'personal-portfolio-website', title: 'Portfolio Website Design and Development' },
-      { slug: 'islamic-companion', title: 'Islamic Companion' },
+      { slug: 'personal-portfolio-website', title: 'Personal Technical Portfolio' },
+      { slug: 'engineering-material-selection-platform', title: 'AI-Powered Engineering Material Selection Platform' },
     ],
   },
   {
     id: 'embedded-systems',
     title: 'Embedded Systems and IoT',
     description:
-      'Exploring the intersection of software and electronics through automation concepts, monitoring systems, and connected-device architecture.',
+      'Exploring the interaction between sensors, microcontrollers, circuits, and connected-device ideas.',
     items: [
-      'Microcontroller programming exploration',
+      'Initial circuit design and PCB layout contribution',
       'Water-level monitoring and pump automation concepts',
-      'Sensor-based safety and consumption monitoring',
-      'Device communication and firmware-security research',
+      'Proposed gas-safety and consumption-monitoring modules',
+      'Firmware-security research',
     ],
     icon: 'cpu',
     relatedProjects: [
-      { slug: 'smart-water-pump-automation-system', title: 'Smart Water Pump Automation System' },
+      { slug: 'smart-water-pump', title: 'Smart Water Pump' },
       { slug: 'smart-lpg-safety-monitoring', title: 'Smart LPG Gas Safety and Consumption Monitoring System' },
     ],
   },
@@ -48,46 +47,45 @@ export const expertiseAreas: ExpertiseArea[] = [
     id: 'robotics',
     title: 'Robotics and Automation',
     description:
-      'Developing familiarity with Python-based robot SDKs, device communication, and the systems needed to connect software with physical robots.',
+      'Learning robot SDK workflows, device connectivity, and the systems needed to connect software with physical robots.',
     items: [
-      'Unitree Go2 EDU SDK exploration',
-      'Python robotics development',
-      'Linux and WSL2 environment investigation',
-      'Networking and ROS 2 communication research',
+      'Unitree Go2 EDU SDK setup and Python environment',
+      'Linux and WSL2 development setup',
+      'Ethernet, ping, and SSH investigation',
+      'ROS 2 Foxy and CycloneDDS exploration',
     ],
     icon: 'bot',
     relatedProjects: [
-      { slug: 'robotics-programming-sdk-exploration', title: 'Robotics Programming and SDK Exploration' },
+      { slug: 'unitree-go2-robotics-exploration', title: 'Unitree Go2 Robotics Exploration' },
     ],
   },
   {
     id: 'engineering-design',
     title: 'Engineering Design and CAD',
     description:
-      'Using CAD and design exercises to explore mechanical modelling, assemblies, technical representation, and electrical layouts.',
+      'Using SolidWorks and engineering exercises to explore mechanical modelling, assemblies, and technical representation.',
     items: [
-      '3D part modelling and mechanical assemblies',
-      'Ship, vehicle-frame, and bunk modelling exercises',
-      'Exploded views and engineering drawings',
+      'Ship and vehicle-frame modelling',
+      'Bunk modelling and assembly creation',
+      'Dimensions, annotations, and exploded views',
       'Electrical and solar system design exercises',
     ],
     icon: 'cube',
     primaryTool: 'SolidWorks',
     relatedProjects: [
-      { slug: 'solidworks-modelling-practice', title: 'SolidWorks Modelling and Engineering Practice' },
-      { slug: 'electrical-and-solar-design-exercises', title: 'Electrical and Solar System Design Exercises' },
+      { slug: 'engineering-cad-solidworks', title: 'Engineering CAD and SolidWorks Modelling' },
     ],
   },
   {
-    id: 'materials-ai',
-    title: 'Engineering Materials and AI-Assisted Selection',
+    id: 'engineering-intelligence',
+    title: 'AI Applications and Engineering Intelligence',
     description:
-      'Combining material-property data, engineering constraints, and software ideas to explore better-supported material-selection workflows.',
+      'Exploring how material-property data, engineering constraints, and software can support material selection.',
     items: [
-      'Material-property dataset development',
+      'Material-property data organization',
       'Constraint-based filtering and comparison',
-      'Multi-criteria recommendation concepts',
-      'Engineering data presentation',
+      'Recommendation logic exploration',
+      'Engineering-property visualization concepts',
     ],
     icon: 'layers',
     relatedProjects: [
@@ -96,37 +94,20 @@ export const expertiseAreas: ExpertiseArea[] = [
   },
   {
     id: 'research-and-communication',
-    title: 'Research, Documentation, and Technical Communication',
+    title: 'Research, Education, and Technical Communication',
     description:
-      'Investigating technical questions and turning engineering information into structured reports, learning material, governance documents, and presentations.',
+      'Contributing to engineering research and making technical information clear through learning resources, tutoring, and documentation.',
     items: [
-      'Academic research and conference materials',
-      'Technical and institutional documentation',
+      'Published solar-dryer research contribution',
       'Engineering course resources and tutoring',
-      'Optimization and AI/ML coursework',
+      'Academic and technical document formatting',
+      'Optimization coursework and technical reports',
     ],
     icon: 'fileText',
     relatedProjects: [
-      { slug: 'mixed-mode-solar-dryer-research', title: 'Mixed-Mode Solar Dryer Research' },
-      { slug: 'metaheuristic-algorithms-coursework', title: 'Metaheuristic Algorithms Coursework' },
+      { slug: 'mixed-mode-solar-dryer-research', title: 'Published Solar Dryer Research' },
+      { slug: 'engineering-learning-resources', title: 'Engineering Course Learning Resources' },
       { slug: 'academic-document-engineering', title: 'Academic Document Engineering and Formatting' },
-    ],
-  },
-  {
-    id: 'creative-coding',
-    title: 'Creative Coding and 3D Graphics',
-    description:
-      'Exploring real-time graphics and visual systems as part of web and creative coding projects.',
-    items: [
-      'Three.js scene development',
-      'WebGL rendering',
-      'GLSL shader experimentation',
-      'Interactive 3D interface design',
-    ],
-    icon: 'flask',
-    relatedProjects: [
-      { slug: 'webgl-solar-position-wallpaper', title: 'Photorealistic WebGL Live Wallpaper' },
-      { slug: 'personal-portfolio-website', title: 'Portfolio Website Design and Development' },
     ],
   },
 ];

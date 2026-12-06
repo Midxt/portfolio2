@@ -1,9 +1,9 @@
 export const siteMeta = {
   name: 'Muhammed Lawal Idris',
   shortName: 'M. L. Idris',
-  title: 'Muhammed Lawal Idris | Computer Engineering, Software & Embedded Systems',
+  title: 'Muhammed Lawal Idris | Personal Technical Portfolio',
   description:
-    'Portfolio of Muhammed Lawal Idris, a Computer Engineering student working across software, embedded systems, robotics exploration, engineering design, research, and technical communication.',
+    'Computer Engineering portfolio of Muhammed Lawal Idris, presenting software, embedded systems, robotics, engineering design, published research, and technical education.',
   url: 'https://muhammedlawalidris.dev',
   locale: 'en_US',
   ogImage: '/og-image.svg',
@@ -17,6 +17,8 @@ export const siteMeta = {
     'Embedded Systems',
     'Robotics',
     'Summit University Offa',
+    'Engineering Research',
+    'Technical Education',
   ],
 } as const;
 
@@ -26,7 +28,7 @@ export const navLinks = [
   { label: 'Expertise', href: '/expertise' },
   { label: 'Projects', href: '/projects' },
   { label: 'Experience', href: '/experience' },
-  { label: 'Engagements', href: '/experience#engagements' },
+  { label: 'Engagements', href: '/engagements' },
   { label: 'Research', href: '/learning#research' },
   { label: 'Contact', href: '/contact' },
 ] as const;
@@ -36,7 +38,7 @@ export const footerLinks = [
   { label: 'Expertise', href: '/expertise' },
   { label: 'Projects', href: '/projects' },
   { label: 'Experience', href: '/experience' },
-  { label: 'Technical Engagements', href: '/experience#engagements' },
+  { label: 'Engagements', href: '/engagements' },
   { label: 'Research', href: '/learning#research' },
   { label: 'Tutoring', href: '/tutoring' },
   { label: 'Learning', href: '/learning' },

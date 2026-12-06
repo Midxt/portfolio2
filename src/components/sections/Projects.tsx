@@ -2,6 +2,7 @@ import { useMemo, useState } from "react";
 import {
   projectCategories,
   projectCategoryLabels,
+  featuredProjectSlugs,
   projects,
   type Project,
   type ProjectCategory,
@@ -16,7 +17,7 @@ function ProjectCard({ project }: { project: Project }) {
   const image = project.images[0];
 
   return (
-    <article className="project-card surface-card">
+    <article className={`project-card project-card--${project.visual} surface-card`}>
       <div
         className={cn(
           "project-card__media",
@@ -69,13 +70,6 @@ function ProjectCard({ project }: { project: Project }) {
     </article>
   );
 }
-
-const featuredProjectSlugs = [
-  "smart-water-pump-automation-system",
-  "engineering-material-selection-platform",
-  "solidworks-modelling-practice",
-  "robotics-programming-sdk-exploration",
-];
 
 export function Projects({ featuredOnly = false }: { featuredOnly?: boolean }) {
   const [active, setActive] = useState<ProjectCategory | "all">("all");

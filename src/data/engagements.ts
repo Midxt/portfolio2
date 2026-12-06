@@ -9,6 +9,18 @@ export interface TechnicalEngagement {
   status: string;
 }
 
+export interface AttendedEvent {
+  id: string;
+  name: string;
+}
+
+export const eventAttendance: AttendedEvent[] = [
+  { id: 'thedrive-2026', name: 'TheDrive 2026' },
+  { id: 'amettsa-convention-5', name: 'AMETTSA Convention 5.0' },
+  { id: 'ku8-2026', name: 'KU8+ International Conference 2026' },
+  { id: 'indabax-nigeria-2025', name: 'IndabaX Nigeria 2025' },
+];
+
 export const technicalEngagements: TechnicalEngagement[] = [
   {
     id: "systems-administration",

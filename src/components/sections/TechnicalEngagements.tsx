@@ -1,17 +1,18 @@
 import { Link } from "react-router-dom";
-import { technicalEngagements } from "../../data/engagements";
+import { eventAttendance, technicalEngagements } from "../../data/engagements";
 import { Reveal } from "../ui/Reveal";
 import { Section } from "../ui/Section";
 
 export function TechnicalEngagements({ featuredOnly = false }: { featuredOnly?: boolean }) {
   const entries = featuredOnly ? technicalEngagements.slice(0, 3) : technicalEngagements;
+  const events = featuredOnly ? eventAttendance.slice(0, 2) : eventAttendance;
 
   return (
     <Section
       id="engagements"
-      eyebrow="Technical engagements"
-      title="Investigating systems and solving setup problems."
-      description="Practical work also includes configuration, diagnostics, and technical investigation. Outcomes are described at the level supported by the available notes."
+      eyebrow="Engagements"
+      title="Technical work and events attended."
+      description="A record of technical investigations and events attended."
     >
       <div className="grid-2">
         {entries.map((entry, index) => (
@@ -34,9 +35,22 @@ export function TechnicalEngagements({ featuredOnly = false }: { featuredOnly?: 
           </Reveal>
         ))}
       </div>
+      <div className="engagement-events">
+        <h2>Events attended</h2>
+        <div className="grid-2">
+          {events.map((event, index) => (
+            <Reveal key={event.id} delay={index * 0.04}>
+              <article className="experience-card surface-card">
+                <span className="chip chip--accent">Attended</span>
+                <h3>{event.name}</h3>
+              </article>
+            </Reveal>
+          ))}
+        </div>
+      </div>
       {featuredOnly ? (
         <div className="projects__more">
-          <Link className="btn btn--secondary" to="/experience#engagements">See all technical engagements</Link>
+          <Link className="btn btn--secondary" to="/engagements">Explore engagements</Link>
         </div>
       ) : null}
     </Section>

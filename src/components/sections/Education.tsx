@@ -7,8 +7,8 @@ export function Education() {
     <Section
       id="education"
       eyebrow="Education"
-      title="Education and academic background."
-      description="Building a foundation that connects computer engineering with software, systems, and practical technical exploration."
+      title="Computer Engineering at Summit University Offa."
+      description="Academic study at Kola Balogun College of AI and Digital Engineering, complemented by technical projects and research."
     >
       <div className="split">
         <Reveal>
@@ -33,6 +33,11 @@ export function Education() {
               {education.programme}
             </h3>
             <p>{education.institution}</p>
+            <div className="education-meta" aria-label="Current programme details">
+              <span className="chip">{education.college}</span>
+              <span className="chip">{education.level}</span>
+              <span className="chip">Expected graduation: {education.expectedGraduation}</span>
+            </div>
             <div className="education-meta">
               {education.interests.map((interest) => (
                 <span key={interest} className="chip">
@@ -41,7 +46,7 @@ export function Education() {
               ))}
             </div>
             <div className="timeline-item surface-card">
-              <strong>Coursework areas</strong>
+                  <strong>Documented course work</strong>
               <ul className="item-list">
                 {education.coursework.map((course) => (
                   <li key={course}>{course}</li>

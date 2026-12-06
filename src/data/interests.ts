@@ -99,7 +99,6 @@ export const interestAreas: InterestArea[] = [
     items: [
       "Engineering course resources",
       "Academic and institutional documents",
-      "Governance documentation",
       "Technical proposals and presentations",
       "Peer learning and tutoring",
     ],

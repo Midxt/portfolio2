@@ -12,9 +12,9 @@ export function Footer() {
         <div>
           <h3>{siteMeta.name}</h3>
           <p>
-            Computer Engineering student working across software, embedded
-            systems, robotics exploration, engineering design, research, and
-            technical communication.
+            300 Level Computer Engineering student working across software,
+            embedded systems, robotics, engineering design, research, and
+            technical education.
           </p>
         </div>
 
