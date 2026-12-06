@@ -21,6 +21,7 @@ type ButtonAsAnchor = SharedProps & {
   to?: undefined;
   target?: string;
   rel?: string;
+  download?: boolean | string;
 };
 
 type ButtonAsLink = SharedProps & {
@@ -49,6 +50,7 @@ export function Button(props: ButtonProps) {
         className={classes}
         target={props.target}
         rel={props.rel}
+        download={props.download}
       >
         {children}
       </a>

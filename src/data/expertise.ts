@@ -3,7 +3,9 @@ export interface ExpertiseArea {
   title: string;
   description: string;
   items: string[];
-  icon: 'code' | 'cube' | 'fileText' | 'users';
+  icon: 'code' | 'cpu' | 'cube' | 'fileText';
+  primaryTool?: string;
+  relatedProjects?: { slug: string; title: string }[];
 }
 
 export const expertiseAreas: ExpertiseArea[] = [
@@ -11,58 +13,62 @@ export const expertiseAreas: ExpertiseArea[] = [
     id: 'software',
     title: 'Software Development',
     description:
-      'Building and refining digital interfaces and application logic with a focus on clarity, responsiveness, and maintainable structure.',
+      'Developing software applications and modern web experiences with an interest in clean interfaces, practical functionality, and responsive digital solutions.',
     items: [
-      'Frontend development',
-      'Responsive web development',
-      'React and TypeScript',
-      'JavaScript',
-      'Python',
-      'SQL',
       'Web application development',
+      'Frontend engineering',
+      'Responsive interface development',
+      'Software implementation',
+      'Application interface development',
     ],
     icon: 'code',
   },
   {
-    id: 'engineering-design',
-    title: 'Engineering Design',
+    id: 'embedded-systems',
+    title: 'Embedded Systems and Microcontroller Programming',
     description:
-      'Exploring mechanical modelling and documentation workflows that turn engineering ideas into clear digital representations.',
+      'Exploring the intersection of software and electronics by developing and studying systems that interact with physical devices.',
     items: [
-      'SolidWorks modelling',
+      'Microcontroller programming',
+      'Embedded system development',
+      'Sensor-based monitoring',
+      'Device control and automation',
+      'IoT and connected-device exploration',
+    ],
+    icon: 'cpu',
+    relatedProjects: [
+      { slug: 'smart-water-pump-automation-system', title: 'Smart Water Pump Automation System' },
+      { slug: 'smart-lpg-safety-monitoring', title: 'Smart LPG Gas Safety and Consumption Monitoring System' },
+    ],
+  },
+  {
+    id: 'engineering-design',
+    title: 'Engineering Design and CAD',
+    description:
+      'Applying computer-aided design techniques to develop, assemble, and document engineering models.',
+    items: [
       '3D part modelling',
-      'Assemblies',
-      'Technical drawings',
+      'Mechanical assemblies',
+      'Engineering drawings',
       'Dimensioning and annotations',
-      'Engineering design exploration',
+      'Design visualisation',
     ],
     icon: 'cube',
+    primaryTool: 'SolidWorks',
   },
   {
     id: 'research',
-    title: 'Research and Technical Documentation',
+    title: 'Technical Research and Communication',
     description:
-      'Organising technical information into structured reports, presentations, and documentation that support clear communication.',
+      'Investigating technical subjects and transforming complex information into clear, structured, and useful documentation.',
     items: [
       'Technical research',
       'Engineering documentation',
       'Report preparation',
       'Typesetting and formatting',
       'Technical presentations',
+      'Technical knowledge communication',
     ],
     icon: 'fileText',
-  },
-  {
-    id: 'teaching',
-    title: 'Teaching and Knowledge Sharing',
-    description:
-      'Helping others understand technical and academic concepts through patient explanation and structured guidance.',
-    items: [
-      'Mathematics and Physics tutoring',
-      'Programming instruction',
-      'HTML, CSS, and JavaScript instruction',
-      'Technical knowledge sharing',
-    ],
-    icon: 'users',
   },
 ];

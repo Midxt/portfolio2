@@ -10,25 +10,26 @@ export function Hero() {
       <div className="container hero__grid">
         <Reveal>
           <p className="eyebrow">
-            Computer Engineering | Software Development | Engineering
+            Computer Engineering | Software | Embedded Systems
           </p>
           <h1 className="hero__title">Building technology with purpose.</h1>
           <p className="hero__lead">
-            I&apos;m Muhammed Lawal Idris, a Computer Engineering student and
-            technology enthusiast interested in building useful software,
-            exploring engineering systems, and solving practical problems
-            through technology.
+            I&apos;m Muhammed Lawal Idris, a Computer Engineering student
+            interested in software development, embedded systems, and
+            engineering design. I enjoy exploring how technology works and
+            turning ideas into practical solutions.
           </p>
           <p className="hero__support">
-            My interests span software development, engineering design,
-            research, and digital solutions.
+            From developing software applications to exploring
+            microcontroller-based systems and engineering models, I am driven
+            by curiosity, learning, and practical problem-solving.
           </p>
           <div className="hero__actions">
             <Button to="/projects" variant="primary">
               Explore My Work
             </Button>
             <Button to="/contact" variant="secondary">
-              Let&apos;s Connect
+              Get in Touch
             </Button>
           </div>
           <div className="hero__status">

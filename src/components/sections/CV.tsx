@@ -17,17 +17,14 @@ export function CV() {
           <p>{cvInfo.summary}</p>
           {cvInfo.available ? (
             <div style={{ marginTop: '1.25rem' }}>
-              <Button href={cvInfo.path} variant="primary">
+              <Button href={cvInfo.path} download="Muhammed-Lawal-Idris-CV.pdf" variant="primary">
                 <Download size={16} aria-hidden="true" />
                 Download CV
               </Button>
             </div>
           ) : (
             <p className="form-note" style={{ marginTop: '1rem' }}>
-              The CV file has not been uploaded yet. Place a PDF at{' '}
-              <code>public/cv/Muhammed-Lawal-Idris-CV.pdf</code> and set{' '}
-              <code>cvInfo.available</code> to <code>true</code> in{' '}
-              <code>src/data/principles.ts</code> when ready.
+              My CV is currently unavailable. Please contact me for a copy.
             </p>
           )}
         </article>

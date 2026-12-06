@@ -6,9 +6,9 @@ export function Tools() {
   return (
     <Section
       id="tools"
-      eyebrow="Toolkit"
-      title="Tools and technologies I work with."
-      description="A practical set of development, engineering, documentation, and research tools I use or actively explore."
+      eyebrow="Technical toolkit"
+      title="Technologies and Tools"
+      description="Languages, frameworks, technologies, and engineering tools I work with and continue to develop."
     >
       <div className="grid-2">
         {toolCategories.map((category, index) => (

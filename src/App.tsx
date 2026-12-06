@@ -9,6 +9,7 @@ import { LearningPage } from './pages/LearningPage.tsx';
 import { ContactPage } from './pages/ContactPage.tsx';
 import { NotFoundPage } from './pages/NotFoundPage.tsx';
 import { ProjectDetailPage } from './pages/ProjectDetailPage.tsx';
+import { TutoringPage } from './pages/TutoringPage.tsx';
 
 export default function App() {
   return (
@@ -21,6 +22,7 @@ export default function App() {
           <Route path="projects" element={<ProjectsPage />} />
           <Route path="projects/:slug" element={<ProjectDetailPage />} />
           <Route path="experience" element={<ExperiencePage />} />
+          <Route path="tutoring" element={<TutoringPage />} />
           <Route path="learning" element={<LearningPage />} />
           <Route path="contact" element={<ContactPage />} />
           <Route path="*" element={<NotFoundPage />} />

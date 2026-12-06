@@ -8,9 +8,9 @@ export interface ExperienceItem {
 export const experienceItems: ExperienceItem[] = [
   {
     id: 'tutoring',
-    title: 'Teaching and Tutoring',
+    title: 'Teaching and Knowledge Sharing',
     summary:
-      'Approximately 5–6 years of tutoring and teaching experience across academic subjects and foundational technical skills, with an emphasis on clear communication and problem-solving.',
+      'Alongside my technical development, I have several years of tutoring and teaching experience, helping learners understand academic and technical subjects.',
     highlights: [
       'Mathematics',
       'Physics',
@@ -20,6 +20,10 @@ export const experienceItems: ExperienceItem[] = [
       'Programming fundamentals',
       'HTML, CSS, and JavaScript',
       'SolidWorks and technical drawing',
+      'Explaining difficult concepts',
+      'Structured learning',
+      'Communication and mentoring',
+      'Knowledge sharing',
     ],
   },
   {

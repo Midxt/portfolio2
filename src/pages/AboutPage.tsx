@@ -7,7 +7,7 @@ import { CV } from '../components/sections/CV';
 export function AboutPage() {
   return (
     <>
-      <About />
+      <About withPhotos />
       <Education />
       <Principles />
       <Value />

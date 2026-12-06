@@ -9,9 +9,9 @@ export function HomePage() {
   return (
     <>
       <Hero />
+      <Projects />
       <About />
       <Expertise />
-      <Projects />
       <Experience />
       <Contact />
     </>

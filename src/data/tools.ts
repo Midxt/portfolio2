@@ -5,40 +5,10 @@ export interface ToolCategory {
 }
 
 export const toolCategories: ToolCategory[] = [
-  {
-    id: 'development',
-    title: 'Development',
-    tools: [
-      'Visual Studio Code',
-      'Git and GitHub',
-      'React',
-      'TypeScript',
-      'JavaScript',
-      'Python',
-    ],
-  },
-  {
-    id: 'engineering',
-    title: 'Engineering and Design',
-    tools: ['SolidWorks', 'CAD tools', 'Engineering drawing tools'],
-  },
-  {
-    id: 'documentation',
-    title: 'Documentation and Productivity',
-    tools: [
-      'Microsoft Word',
-      'Microsoft PowerPoint',
-      'Microsoft Excel',
-      'Technical documentation and typesetting tools',
-    ],
-  },
-  {
-    id: 'research',
-    title: 'Research and Exploration',
-    tools: [
-      'Technical research tools',
-      'AI-assisted development tools',
-      'Engineering reference resources',
-    ],
-  },
+  { id: 'programming-languages', title: 'Programming Languages', tools: ['JavaScript', 'TypeScript', 'Python'] },
+  { id: 'web-technologies', title: 'Web Technologies', tools: ['HTML', 'CSS'] },
+  { id: 'frameworks-libraries', title: 'Frameworks and Libraries', tools: ['React'] },
+  { id: 'database-query', title: 'Database and Query Technologies', tools: ['SQL'] },
+  { id: 'engineering-software', title: 'Engineering Software', tools: ['SolidWorks'] },
+  { id: 'embedded-development', title: 'Embedded Development', tools: ['Microcontroller programming'] },
 ];

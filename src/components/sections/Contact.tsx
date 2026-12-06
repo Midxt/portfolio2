@@ -1,5 +1,5 @@
 import { Github, Linkedin, Mail, MessageCircle } from 'lucide-react';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import type { FormEvent } from 'react';
 import { collaborationPaths, contactInfo } from '../../data/contact';
 import { whatsappLink } from '../../lib/utils';
@@ -11,14 +11,17 @@ export function Contact() {
   const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>(
     'idle',
   );
-  const formEnabled = Boolean(contactInfo.formEndpoint);
+  const submitting = useRef(false);
+  const [errorMessage, setErrorMessage] = useState('');
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (!contactInfo.formEndpoint) return;
+    if (submitting.current) return;
 
     const form = event.currentTarget;
     const data = new FormData(form);
+    submitting.current = true;
+    setErrorMessage('');
     setStatus('submitting');
 
     try {
@@ -26,13 +29,27 @@ export function Contact() {
         method: 'POST',
         body: data,
         headers: { Accept: 'application/json' },
+        signal: AbortSignal.timeout(20000),
       });
 
-      if (!response.ok) throw new Error('Form submission failed');
+      if (!response.ok) {
+        setErrorMessage(
+          response.status === 429
+            ? 'Too many requests. Please wait a moment before trying again, or contact me by email.'
+            : 'Your message could not be sent. Please try again, or use email or WhatsApp.',
+        );
+        setStatus('error');
+        return;
+      }
       form.reset();
       setStatus('success');
     } catch {
+      setErrorMessage(
+        'Unable to confirm delivery. Check your connection and try again, or use email or WhatsApp.',
+      );
       setStatus('error');
+    } finally {
+      submitting.current = false;
     }
   }
 
@@ -125,11 +142,24 @@ export function Contact() {
         </Reveal>
 
         <Reveal delay={0.06}>
-          {formEnabled ? (
-            <form className="contact-form surface-card" onSubmit={handleSubmit}>
+          <form
+            className="contact-form surface-card"
+            action={contactInfo.formEndpoint}
+            method="POST"
+            onSubmit={handleSubmit}
+            aria-labelledby="contact-form-title"
+            aria-busy={status === 'submitting'}
+            onInput={() => {
+              if (!submitting.current) setStatus('idle');
+            }}
+          >
+            <h3 id="contact-form-title" className="contact-form__title">Send a message</h3>
+            <p className="form-note">All fields are required. I’ll reply to the email address you provide.</p>
+            <fieldset className="contact-form__fields" disabled={status === 'submitting'}>
+              <legend className="sr-only">Your contact details and message</legend>
               <div className="form-field">
                 <label htmlFor="name">Name</label>
-                <input id="name" name="name" type="text" required autoComplete="name" />
+                <input id="name" name="name" type="text" required autoComplete="name" maxLength={120} placeholder="Your name" />
               </div>
               <div className="form-field">
                 <label htmlFor="email">Email</label>
@@ -139,55 +169,35 @@ export function Contact() {
                   type="email"
                   required
                   autoComplete="email"
+                  maxLength={254}
+                  placeholder="you@example.com"
                 />
               </div>
               <div className="form-field">
                 <label htmlFor="subject">Subject</label>
-                <input id="subject" name="subject" type="text" required />
+                <input id="subject" name="subject" type="text" required maxLength={200} placeholder="What would you like to discuss?" />
               </div>
               <div className="form-field">
                 <label htmlFor="message">Message</label>
-                <textarea id="message" name="message" required />
+                <textarea id="message" name="message" required maxLength={5000} rows={6} placeholder="Tell me about your idea, project, or question." />
               </div>
+            </fieldset>
+            <div className="contact-form__status" aria-live="polite" aria-atomic="true">
               {status === 'success' ? (
-                <p className="form-success" role="status">
+                <p className="form-success">
                   Message sent. Thank you for reaching out.
                 </p>
               ) : null}
               {status === 'error' ? (
-                <p className="form-note" role="alert">
-                  Something went wrong. Please try email or WhatsApp instead.
+                <p className="form-error">
+                  {errorMessage}
                 </p>
               ) : null}
-              <Button type="submit" variant="primary" disabled={status === 'submitting'}>
-                {status === 'submitting' ? 'Sending…' : 'Send message'}
-              </Button>
-            </form>
-          ) : (
-            <div className="contact-form surface-card">
-              <h3
-                style={{
-                  margin: '0 0 0.75rem',
-                  fontFamily: 'var(--font-display)',
-                  fontSize: '1.15rem',
-                }}
-              >
-                Contact form
-              </h3>
-              <p className="form-note">
-                The contact form becomes active once a Formspree endpoint is
-                configured. Set <code>VITE_FORMSPREE_ENDPOINT</code> in your
-                environment, or update <code>contactInfo.formEndpoint</code>.
-                Until then, please use email or WhatsApp so messages are not
-                lost.
-              </p>
-              <div style={{ marginTop: '1rem' }}>
-                <Button href={`mailto:${contactInfo.email}`} variant="secondary">
-                  Email instead
-                </Button>
-              </div>
             </div>
-          )}
+            <Button type="submit" variant="primary" disabled={status === 'submitting'}>
+              {status === 'submitting' ? 'Sending…' : 'Send message'}
+            </Button>
+          </form>
         </Reveal>
       </div>
     </Section>

@@ -35,8 +35,8 @@ export const valueProps = [
 ] as const;
 
 export const cvInfo = {
-  available: false,
-  path: '/cv/Muhammed-Lawal-Idris-CV.pdf',
+  available: true,
+  path: '/cv/Muhammed_Lawal_Idris_CV.pdf',
   summary:
     'A concise overview of academic background, technical interests, tutoring experience, and selected project work.',
 } as const;

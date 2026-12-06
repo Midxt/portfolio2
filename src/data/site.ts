@@ -1,9 +1,9 @@
 export const siteMeta = {
   name: 'Muhammed Lawal Idris',
   shortName: 'M. L. Idris',
-  title: 'Muhammed Lawal Idris | Computer Engineering & Software Development',
+  title: 'Muhammed Lawal Idris | Computer Engineering, Software & Embedded Systems',
   description:
-    'Portfolio of Muhammed Lawal Idris — Computer Engineering student and technology enthusiast focused on software development, engineering design, research, and practical digital solutions.',
+    'Portfolio of Muhammed Lawal Idris, a Computer Engineering student interested in software development, embedded systems, microcontroller programming, engineering design, and technical communication.',
   url: 'https://muhammedlawalidris.dev',
   locale: 'en_US',
   ogImage: '/og-image.svg',
@@ -34,6 +34,7 @@ export const footerLinks = [
   { label: 'Expertise', href: '/expertise' },
   { label: 'Projects', href: '/projects' },
   { label: 'Experience', href: '/experience' },
+  { label: 'Tutoring', href: '/tutoring' },
   { label: 'Learning', href: '/learning' },
   { label: 'Contact', href: '/contact' },
 ] as const;

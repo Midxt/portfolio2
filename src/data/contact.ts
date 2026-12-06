@@ -2,10 +2,11 @@ export const contactInfo = {
   email: 'muhlawidr@gmail.com',
   whatsapp: '+2349157059830',
   whatsappDisplay: '+234 915 705 9830',
-  github: 'https://github.com/yourusername',
-  linkedin: 'https://linkedin.com/in/yourusername',
-  /** Set to a Formspree endpoint (e.g. https://formspree.io/f/xxxxxx) to enable the form. */
-  formEndpoint: import.meta.env.VITE_FORMSPREE_ENDPOINT as string | undefined,
+  github: 'https://github.com/Midxt',
+  linkedin: 'https://www.linkedin.com/in/muhammed-lawal-idris-259938342/',
+  /** Optional environment override for the public Formspree submission URL. */
+  formEndpoint:
+    import.meta.env.VITE_FORMSPREE_ENDPOINT?.trim() || 'https://formspree.io/f/mqalarrg',
 } as const;
 
 export const collaborationPaths = [

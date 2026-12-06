@@ -1,13 +1,14 @@
-import { Box, Code2, FileText, Users } from 'lucide-react';
+import { Box, Code2, Cpu, FileText } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import { expertiseAreas } from '../../data/expertise';
 import { Reveal } from '../ui/Reveal';
 import { Section } from '../ui/Section';
 
 const icons = {
   code: Code2,
+  cpu: Cpu,
   cube: Box,
   fileText: FileText,
-  users: Users,
 } as const;
 
 export function Expertise() {
@@ -16,7 +17,7 @@ export function Expertise() {
       id="expertise"
       eyebrow="Expertise"
       title="What I do."
-      description="Areas I actively work in and continue developing through study, practice, and collaboration."
+      description="Four connected areas that bring together software, electronics, engineering design, and technical communication."
     >
       <div className="grid-2">
         {expertiseAreas.map((area, index) => {
@@ -34,6 +35,21 @@ export function Expertise() {
                     <li key={item}>{item}</li>
                   ))}
                 </ul>
+                {area.primaryTool ? (
+                  <p className="expertise-card__primary-tool">
+                    <strong>Primary CAD software:</strong> {area.primaryTool}
+                  </p>
+                ) : null}
+                {area.relatedProjects ? (
+                  <div className="expertise-card__projects" aria-label="Related embedded systems projects">
+                    <span>Related projects</span>
+                    {area.relatedProjects.map((project) => (
+                      <Link key={project.slug} to={`/projects/${project.slug}`}>
+                        {project.title}
+                      </Link>
+                    ))}
+                  </div>
+                ) : null}
               </article>
             </Reveal>
           );

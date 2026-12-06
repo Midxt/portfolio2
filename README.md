@@ -68,7 +68,7 @@ If no endpoint is set, the site shows email/WhatsApp alternatives instead of a f
 
 ### CV download
 
-1. Place your PDF at `public/cv/Muhammed-Lawal-Idris-CV.pdf`
+1. Place your PDF at `public/cv/Muhammed_Lawal_Idris_CV.pdf`
 2. Set `cvInfo.available` to `true` in `src/data/principles.ts`
 
 ### Project images
